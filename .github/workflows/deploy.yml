@@ -17,7 +17,7 @@ jobs:
     # Only this repository may deploy to azora.dev. A copy of this
     # workflow in another repository (for example a site started from this
     # one) skips the job instead of overwriting the production site.
-    if: github.repository == 'azoralabs/azora-dev-website'
+    if: github.repository == 'azora-ecosystem/azora-dev-website'
     runs-on: ubuntu-latest
     timeout-minutes: 20
     environment:

@@ -1,11 +1,9 @@
 import { useEffect, useRef, useState } from 'react'
 import { ArrowRight, ChevronDown, Menu, X } from 'lucide-react'
 import { GithubIcon } from '../AzIcons.jsx'
-import { ecosystem, resources } from '../navigation.js'
+import { ecosystem, github, resources } from '../navigation.js'
 import { Link } from '../router.jsx'
 import './header.css'
-
-const github = 'https://github.com/azoralabs'
 
 export default function SiteHeader({ page }) {
   const [open, setOpen] = useState('')

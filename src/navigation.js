@@ -3,6 +3,8 @@ import {
   Library, MessagesSquare, PanelsTopLeft, SquareTerminal, Tags,
 } from 'lucide-react'
 
+export const github = 'https://github.com/azora-ecosystem'
+
 export const ecosystem = [
   { to: '/', label: 'Overview', icon: House },
   { to: '/lang', label: 'Language', icon: Braces },

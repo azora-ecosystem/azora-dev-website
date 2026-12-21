@@ -1,7 +1,7 @@
 import { lazy, Suspense } from 'react'
 import { ArrowRight, ArrowUpRight, BookOpen, Boxes, Box, Braces, Component, Download, FolderPlus, Move3d, Package, ShieldCheck, AppWindow, CodeXml, Github, Layers3, Heart, MessageCircle, MessagesSquare, Play } from 'lucide-react'
 import { Link } from '../router.jsx'
-import { resources } from '../navigation.js'
+import { github, resources } from '../navigation.js'
 import MacDownload from '../components/MacDownload.jsx'
 import Workbench, { SampleEditor } from '../components/Workbench.jsx'
 import './site.css'
@@ -11,7 +11,6 @@ const LanguageDemo = lazy(() => import('../components/LanguageDemo.jsx'))
 const EngineDemo = lazy(() => import('../components/EngineDemo.jsx'))
 const StudioDemo = lazy(() => import('../components/StudioDemo.jsx'))
 
-const github = 'https://github.com/azoralabs'
 const products = {
   '/lang': {
     name: 'Azora Language',
@@ -80,7 +79,7 @@ const channels = [
   ['Threads', 'https://www.threads.net/@azora.labs', 'Follow project updates.'],
 ]
 const support = [
-  ['GitHub Sponsors', 'https://github.com/sponsors/azoralabs', 'Sponsor development once or monthly.'],
+  ['GitHub Sponsors', 'https://github.com/sponsors/azora-ecosystem', 'Sponsor development once or monthly.'],
   ['PayPal', 'https://paypal.me/DoubleGArts', 'Make a one-time contribution.'],
   ['Buy Me a Coffee', 'https://buymeacoffee.com/azoralabs', 'Support the project directly.'],
 ]

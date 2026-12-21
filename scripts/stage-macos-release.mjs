@@ -5,7 +5,7 @@ import { join } from 'node:path'
 const tag = process.argv[2]
 if (!/^[A-Za-z0-9.-]+$/.test(tag ?? '')) throw new Error('Invalid macOS release tag')
 
-const repo = 'azoralabs/azora-studio'
+const repo = 'azora-ecosystem/azora-studio'
 const headers = { Accept: 'application/vnd.github+json' }
 if (process.env.GH_TOKEN) headers.Authorization = `Bearer ${process.env.GH_TOKEN}`
 const response = await fetch(`https://api.github.com/repos/${repo}/releases/tags/${tag}`, { headers })
