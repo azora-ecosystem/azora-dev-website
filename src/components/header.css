@@ -1,0 +1,63 @@
+.portal {
+  --frame: min(91%, 1500px);
+  --rule: #37383c;
+  --display: Georgia, 'Times New Roman', serif;
+  background: var(--az-95);
+  color: var(--az-text);
+  min-height: 100vh;
+}
+.az-mark {
+  display: inline-block;
+  flex: none;
+  width: 1.4em;
+  aspect-ratio: 1.43;
+  background: url('/assets/azora-engine-logo.png') center 17.5% / 130% auto no-repeat;
+}
+.portal-head { position: sticky; top: 0; z-index: 20; border-bottom: 1px solid var(--rule); background: var(--az-95); }
+.portal-inner { position: relative; width: var(--frame); min-height: 70px; margin: auto; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+.portal-wordmark, .portal-nav, .portal-actions, .portal-head button, .portal-menu a, .portal-actions a {
+  display: flex; align-items: center; gap: 9px;
+}
+.portal-wordmark { font-size: 21px; font-weight: 720; letter-spacing: .16em; text-transform: uppercase; gap: 13px; }
+.portal-wordmark .az-mark { width: 42px; }
+.portal-nav, .portal-actions { font-size: 15px; font-weight: 510; }
+.portal-nav { gap: clamp(20px,3vw,48px); }
+.portal-head button { font: inherit; background: none; padding: 8px 0; border: 0; cursor: pointer; }
+.portal-head a, .portal-head button { transition: color .18s, background-color .18s; }
+.portal-head :is(a,button):hover, .portal-head [aria-expanded=true], .portal-head [aria-current] { color: var(--az-secondary); }
+.portal-group { position: relative; }
+.portal-group button svg { width: 15px; height: 15px; }
+.portal-group [aria-expanded=true] svg { transform: rotate(180deg); }
+.portal-menu {
+  position: absolute; top: calc(100% + 10px); left: -16px;
+  min-width: 220px; padding: 7px; color: var(--az-body);
+  background: var(--az-85); border: 1px solid var(--az-70);
+  border-radius: 9px; box-shadow: var(--az-shadow);
+}
+.portal-menu a { font-size: 14px; padding: 9px 12px; border-radius: 5px; }
+.portal-menu a:hover { background: var(--az-80); }
+.portal-menu svg { width: 17px; height: 17px; }
+.portal-actions { gap: 26px; }
+.portal-git { padding-right: 26px; border-right: 1px solid var(--az-65); }
+.portal-git svg { width: 24px; height: 24px; }
+.portal-start { border: 1px solid var(--az-secondary); border-radius: 7px; padding: 7px 18px; font-size: 14px; font-weight: 600; }
+.portal-start svg { width: 16px; height: 16px; }
+.portal-head .portal-start:hover { color: white; background: var(--az-secondary-deep); }
+.portal-head .portal-toggle { display: none; }
+@media (max-width: 1080px) {
+  .portal-head .portal-git { display: none; }
+  .portal-nav { gap: 20px; font-size: 14px; }
+}
+@media (max-width: 880px) {
+  .portal-head .portal-toggle { display: flex; }
+  .portal-nav { display: none; }
+  .portal-inner { min-height: 62px; }
+  .portal-mobile { inset: 100% 0 auto; max-height: 80dvh; overflow-y: auto; }
+}
+@media (max-width: 520px) {
+  .portal-wordmark { font-size: 16px; gap: 8px; }
+  .portal-wordmark .az-mark { width: 32px; }
+  .portal-actions { gap: 14px; }
+  .portal-start { padding: 5px 10px; font-size: 13px; }
+  .portal-start svg { display: none; }
+}

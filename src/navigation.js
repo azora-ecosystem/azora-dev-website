@@ -20,4 +20,4 @@ export const community = [
   { to: '/tags', label: 'Tags', icon: Tags },
   { to: '/donate', label: 'Support Azora', icon: Heart },
 ]
-export const sitePages = [...ecosystem, community[2], { to: '/community', label: 'Community channels' }]
+export const sitePages = [...ecosystem, community[2], { to: '/roadmap', label: 'Roadmap' }, { to: '/community', label: 'Community channels' }]

@@ -1,0 +1,137 @@
+.workbench {
+  container-type: inline-size;
+  aspect-ratio: 2.58;
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+}
+.workbench::before {
+  content: '';
+  position: absolute;
+  inset: 6% 14% 4% 12%;
+  border: 1.5px solid var(--az-secondary);
+  border-bottom-color: var(--az-primary);
+  border-left-color: var(--az-primary);
+  border-radius: 13px;
+}
+.bench-window, .bench-dialog {
+  --edge: #3d4149;
+  --selected: #233346;
+  border: 1px solid #525762;
+  border-radius: 10px;
+  overflow: hidden;
+  color: var(--az-20);
+  background: #191b1f;
+  box-shadow: 0 12px 30px #0005;
+  font: 500 14px/1.3 var(--az-font);
+  text-align: left;
+}
+.workbench .bench-window {
+  position: absolute;
+  font-size: clamp(10px,1.31cqw,14px);
+  transition: box-shadow .22s, border-color .22s;
+}
+.bench-window:hover, .bench-window:focus-within { border-color: var(--az-secondary); box-shadow: 0 14px 32px #0008; }
+.bench-window :is(button,a), .bench-dialog button {
+  cursor: pointer; color: inherit; background: none; border: 0; padding: 0; font: inherit;
+  display: inline-flex; align-items: center; justify-content: center; gap: .6em;
+}
+.bench-window :is(button,a):hover, .bench-dialog button:hover { color: white; background: var(--az-70); }
+.bench-window svg, .bench-dialog svg { height: 1.15em; width: 1.15em; flex: none; }
+.bench-window .bench-title {
+  display: flex; padding: 0 1em; height: 2.75em; font-weight: 610;
+  background: #212429; font-size: .96em; border-bottom: 1px solid var(--edge);
+}
+.bench-title svg { margin-left: auto; opacity: .76; }
+.bench-tools, .bench-tabs {
+  display: flex; align-items: stretch; height: 2.7em;
+  background: #17191c; border-bottom: 1px solid var(--edge);
+}
+.bench-tabs button { padding: 0 1.1em; font-size: .94em; border-right: 1px solid #30333b; }
+.bench-tabs button[aria-pressed=true] {
+  background: #242a33; color: white; box-shadow: inset 0 -2px var(--az-secondary);
+}
+.bench-tabs > .az-mark { align-self: center; margin-inline: 1em; }
+.bench-tools { gap: .25em; padding-inline: .5em; }
+.bench-window .bench-tool, .bench-dialog .bench-tool { width: 2.6em; padding: 0; border-right: none; flex: none; }
+.bench-tool[aria-pressed=true] { color: var(--az-secondary); background: var(--selected); }
+.bench-tabs .bench-tool { margin-left: auto; }
+.bench-tabs .bench-tool + .bench-tool { margin-left: 0; }
+.bench-window .bench-mode { padding: 0 1.2em; margin-right: auto; border-left: 1px solid var(--edge); }
+.bench-mode svg { width: .96em; }
+.bench-editor { position: relative; }
+.mini-editor { width: 43.5%; top: 0; left: 0; }
+.mini-editor .bench-tabs button { padding-inline: .78em; }
+.mini-editor.in-front, .mini-editor:focus-within { z-index: 4; }
+.bench-code {
+  margin: 0; padding: 1.05em 1em 1.3em 0; overflow-x: auto; background: #17191c;
+  counter-reset: line; color: #ebebef;
+}
+.bench-code code { font: 400 .98em/1.54 var(--az-mono); }
+.bench-code code > span { display: block; min-height: 1.54em; counter-increment: line; }
+.bench-code code > span::before {
+  content: counter(line); display: inline-block; user-select: none;
+  width: 3.2em; margin-right: 1.5em; text-align: right; color: #808792;
+}
+.bench-code b { font-weight: 500; }
+.bench-code .keyword { color: #df8ff0; }
+.bench-code .type { color: #76cfc4; }
+.bench-code .call { color: #80b4ff; }
+.bench-code .literal { color: #a7d69c; }
+.mini-editor .bench-tabs .bench-tool { margin-left: 0; }
+.mini-editor .bench-code code { font-size: .95em; line-height: 1.46; }
+.mini-editor .bench-code code > span { min-height: 1.46em; }
+.bench-editor .bench-run { position: absolute; bottom: 1em; right: 1.2em; color: #83b7fa; font-size: .92em; border-radius: 5px; padding: .5em; }
+.bench-engine { left: 30%; bottom: 1%; width: 45.7%; z-index: 2; }
+.bench-engine .bench-tools > button:nth-child(-n+2) svg { width: 1em; fill: currentColor; }
+.bench-view { position: relative; }
+.bench-photo { display: block; width: 100%; height: auto; }
+.bench-grid, .bench-grid::before { position: absolute; pointer-events: none; border: solid #fff9; }
+.bench-grid { inset: 0 33.333%; border-width: 0 1px; }
+.bench-grid::before { content: ''; inset: 33.333% -102%; border-width: 1px 0; }
+.bench-pin {
+  position: absolute; transform: translate(-50%, -50%); line-height: 1;
+  background: #121316f2; border: 1px solid #8fc0ff; padding: .56em .7em; color: white; border-radius: 6px;
+  box-shadow: 0 2px 6px #0004; pointer-events: none;
+}
+.bench-studio { right: 0; top: 13%; width: 22.5%; z-index: 1; }
+.bench-studio .bench-tabs button { flex: 1; padding-inline: .3em; }
+.bench-tree, .bench-inspector { padding: .6em; height: 14.4em; }
+.bench-tree button { width: 100%; padding: 0 .45em; height: 2.2em; justify-content: flex-start; border-radius: 4px; }
+.bench-tree button:not(:first-child) { padding-left: 2.15em; }
+.bench-tree button[aria-pressed=true] { color: white; background: var(--selected); }
+.bench-inspector strong { display: block; padding: .7em 0; }
+.bench-inspector div { display: flex; align-items: center; justify-content: space-between; padding: .7em 0; color: var(--az-35); border-top: 1px solid var(--edge); }
+.bench-inspector code { font-size: .9em; color: #8fc0ff; }
+.bench-studio .bench-tools { border-bottom: 0; border-top: 1px solid var(--edge); }
+.bench-studio .bench-tools svg { fill: none; width: 1.2em; }
+.bench-dialog { margin: auto; padding: 0; max-width: min(94vw, 956px); }
+.bench-dialog::backdrop { background: #080808df; }
+.bench-dialog > div { display: flex; align-items: center; justify-content: space-between; padding-left: 14px; height: 44px; }
+.bench-dialog button { height: 100%; }
+.bench-dialog img { max-height: 75dvh; object-fit: contain; }
+@media (max-width: 1150px) and (min-width: 981px) {
+  .workbench { aspect-ratio: 2.22; }
+  .bench-studio { top: 8%; }
+  .mini-editor .bench-code code { font-size: .83em; }
+}
+@media (max-width: 760px) {
+  .workbench { aspect-ratio: auto; display: grid; grid-template-columns: minmax(0, 1fr) 32%; gap: 8px; align-items: start; }
+  .workbench .bench-window { position: static; width: auto; font-size: clamp(10px, 2cqw, 13px); }
+  .workbench::before, .mini-editor { display: none; }
+}
+@media (max-width: 530px) {
+  .workbench { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .workbench .bench-window { font-size: 13px; }
+  .bench-studio .bench-title { display: none; }
+  .bench-studio .bench-tools { display: none; }
+  .bench-tree, .bench-inspector { height: auto; display: flex; overflow-x: auto; align-items: center; gap: 3px; }
+  .bench-tree { flex-wrap: wrap; justify-content: center; }
+  .bench-tree button:first-child { display: none; }
+  .bench-tree button:not(:first-child) { padding: 0 .6em; white-space: nowrap; width: auto; }
+  .bench-inspector { flex-wrap: wrap; gap: 4px 12px; }
+  .bench-inspector div { border: 0; gap: 6px; }
+  .bench-editor { font-size: 12px; }
+  .bench-code code > span::before { width: 2em; margin-right: 1em; }
+  .bench-editor .bench-run { position: static; display: flex; padding: 12px; border-top: 1px solid var(--edge); }
+}

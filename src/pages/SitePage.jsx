@@ -1,16 +1,15 @@
-import { ArrowRight, ArrowUpRight, BookOpen, Check, Copy, Github, Heart, MessageCircle, MessagesSquare, Play } from 'lucide-react'
-import { useState } from 'react'
+import { ArrowRight, ArrowUpRight, BookOpen, Box, CodeXml, Github, Layers3, Heart, MessageCircle, MessagesSquare, Play } from 'lucide-react'
 import { Link } from '../router.jsx'
-import { ecosystem, resources } from '../navigation.js'
+import { resources } from '../navigation.js'
 import MacDownload from '../components/MacDownload.jsx'
-import { hello } from '../hello.js'
+import Workbench, { SampleEditor } from '../components/Workbench.jsx'
 import './site.css'
 
 const github = 'https://github.com/azoralabs'
 const products = {
   '/lang': {
     name: 'Azora Language',
-    summary: 'Write systems code with typed errors, explicit ownership and built-in tests.',
+    summary: 'A systems language with explicit ownership, typed errors and built-in tests.',
     description: 'Define data with packs, add methods with impls and describe shared behavior with specs. Try the interpreter or inspect the LLVM IR and WebAssembly your program generates.',
     action: ['Read the Language Book', '/lang-book'],
     links: [
@@ -27,7 +26,7 @@ const products = {
   },
   '/engine': {
     name: 'Azora Engine',
-    summary: 'Build 2D and 3D games with entities, components and systems.',
+    summary: 'A real-time engine for building 2D and 3D games with Azora.',
     description: 'Start with an application loop, compose a scene from entities and connect rendering, input and sound. Try a running scene in the browser with the Engine WASM target.',
     action: ['Read the Engine Book', '/engine-book'],
     links: [
@@ -41,7 +40,7 @@ const products = {
   },
   '/studio': {
     name: 'Azora Studio',
-    summary: 'Assemble scenes, edit properties and preview your game in a visual editor.',
+    summary: 'A visual editor to assemble scenes, tune properties and preview your game.',
     description: 'Studio brings the scene hierarchy, asset browser and inspector together. Use the Launcher to manage installations and open projects with their matching Engine.',
     action: ['Studio setup guide', github + '/azora-studio/tree/main/native#run-it'],
     links: [
@@ -84,62 +83,46 @@ function Directory({ title, links }) {
   )
 }
 
-
-
-function Example() {
-  const [copied, setCopied] = useState(false)
-  const copy = async () => {
-    try {
-      await navigator.clipboard.writeText(hello)
-      setCopied(true)
-      setTimeout(() => setCopied(false), 1800)
-    } catch {
-      const selection = window.getSelection()
-      selection.selectAllChildren(document.querySelector('.site-example code'))
-    }
-  }
-  return (
-    <div className="site-example">
-      <div>
-        <span>main.az</span>
-        <button type="button" onClick={copy} aria-label="Copy example">{copied ? <><Check /> Copied</> : <Copy />}</button>
-      </div>
-      <pre><code>{hello.split('\n').map((line, index) => (
-        <span className="site-code-line" key={index}>
-          {line.split(/(module|import|func|main|println|".*")/).map((part, i) =>
-            i % 2 ? <b key={i} className={part[0] === '"' ? 'literal' : ['main', 'println'].includes(part) ? 'call' : ''}>{part}</b> : part
-          )}
-        </span>
-      ))}</code></pre>
-    </div>
-  )
-}
+const productCards = [
+  ['/lang', CodeXml, 'Learn the language'],
+  ['/engine', Box, 'Explore the engine'],
+  ['/studio', Layers3, 'Explore Studio'],
+]
 
 function Overview() {
   return (
     <>
-      <header className="site-intro site-intro--home">
-        <div>
-          <span className="page-kicker">Developer ecosystem</span>
-          <h1>Build with Azora</h1>
-          <p>Write your first Azora program, build a game with the Engine and edit its scenes in Studio.</p>
-          <div className="site-actions">
-            <a className="button button--primary" href="/playground?example=hello"><Play />Try in Playground</a>
-            <a className="button button--quiet" href="/lang-book"><BookOpen />Read the book</a>
+      <section className="landing-hero">
+        <div className="landing-copy">
+          <h1>From code <br />to <em>worlds.</em></h1>
+          <p>One language. One engine. One creative environment.</p>
+          <div className="landing-actions">
+            <a className="button button--primary" href="#ecosystem">Explore Azora <ArrowRight /></a>
+            <a className="button button--quiet" href="/docs">Read the docs <ArrowUpRight /></a>
           </div>
         </div>
-        <Example />
-      </header>
-      <section className="site-section">
-        <h2>Explore the ecosystem</h2>
-        <div className="site-products">
-          {ecosystem.filter(item => products[item.to]).map(({ to, icon: Icon }) => (
-            <Link to={to} key={to}>
-              <Icon size={25} />
-              <h3>{products[to].name}<ArrowRight /></h3>
-              <p>{products[to].summary}</p>
-            </Link>
-          ))}
+        <Workbench />
+      </section>
+
+      <section className="landing-products" aria-label="Ecosystem" id="ecosystem">
+        {productCards.map(([path, Icon, action]) => (
+          <Link to={path} key={path}>
+            <Icon className="landing-icon" strokeWidth={1.6} />
+            <div>
+              <h2>{products[path].name}</h2>
+              <p>{products[path].summary}</p>
+              <strong>{action}<ArrowRight /></strong>
+            </div>
+          </Link>
+        ))}
+      </section>
+
+      <section className="landing-learn">
+        <SampleEditor />
+        <div>
+          <h2>A developer-first<br />foundation for worlds.</h2>
+          <p>Start with a few lines of Azora. Open the example in Playground, change the code and run it in your browser.</p>
+          <Link to="/lang">Discover Azora Language <ArrowRight /></Link>
         </div>
       </section>
       <div className="site-resources">
@@ -160,11 +143,31 @@ function Overview() {
   )
 }
 
+function Roadmap() {
+  const language = github + '/azora-lang/blob/main/ROADMAPs/VERSION_0_1_ROADMAP.MD'
+  const engine = github + '/azora-engine/blob/main/ROADMAPs/VERSION_0_1_ROADMAP.md'
+  return (
+    <>
+      <header className="site-intro">
+        <span className="page-kicker">Azora 0.1</span>
+        <h1>Development roadmap</h1>
+        <p>Follow the work toward 0.1. The project plans track what has been tested and which features are still in development.</p>
+      </header>
+      <Directory title="Release plans" links={[
+        ['Azora Language', language, 'Follow the compiler, standard library and tooling milestones.'],
+        ['Engine & Studio', engine, 'Explore the plans for terrain, water, vehicles and scene editing.'],
+        ['Implementation checklists', github + '/azora-engine/tree/main/ROADMAPs/0.1', 'Browse the goals and verification steps for each Engine system.'],
+      ]} />
+    </>
+  )
+}
+
 function Product({ path, product }) {
   const [label, href] = product.action
   return (
     <>
       <header className="site-intro">
+        {path === '/engine' && <img className="engine-logo" src="/assets/azora-engine-logo.png" alt="Azora Engine" />}
         <span className="page-kicker">Ecosystem</span>
         <h1>{product.name}</h1>
         <p>{product.description}</p>
@@ -204,8 +207,8 @@ function Community({ donate }) {
 
 export default function SitePage({ path }) {
   return (
-    <div className="site-page">
-      {path === '/' ? <Overview /> : products[path]
+    <div className={path === '/' ? 'site-page landing' : 'site-page'}>
+      {path === '/' ? <Overview /> : path === '/roadmap' ? <Roadmap /> : products[path]
         ? <Product path={path} product={products[path]} />
         : <Community donate={path === '/donate'} />}
       <footer><Link to="/">Azora Dev</Link><Link to="/forum">Forum</Link><a href={github}>GitHub <ArrowUpRight /></a></footer>

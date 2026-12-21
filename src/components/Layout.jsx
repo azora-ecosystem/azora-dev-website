@@ -15,6 +15,7 @@ import { formatNumber } from '../api.js'
 import { Link, useLocation, useNavigate } from '../router.jsx'
 import { Avatar, Button, IconButton } from './Ui.jsx'
 
+import SiteHeader from './SiteHeader.jsx'
 import { community, ecosystem, resources, sitePages } from '../navigation.js'
 
 function SidebarLink({ item, close, location }) {
@@ -55,6 +56,13 @@ export default function Layout({
     setQuery(new URLSearchParams(location.search).get('search') || '')
   }, [page, location.search])
 
+  if (page) return (
+    <div className="portal">
+      <SiteHeader page={page} />
+      <main>{children}</main>
+    </div>
+  )
+
   const submitSearch = (event) => {
     event.preventDefault()
     const clean = query.trim()
@@ -64,7 +72,7 @@ export default function Layout({
   const unread = notifications.filter((item) => !item.readAt).length
 
   return (
-    <div className={page ? "app-shell app-shell--site" : "app-shell"}>
+    <div className="app-shell">
       <header className="topbar">
         <div className="topbar__inner">
           <IconButton
@@ -146,19 +154,19 @@ export default function Layout({
             <SidebarLink key={item.to} item={item} close={() => setMobileOpen(false)} location={location} />
           ))}
         </nav>
-        {!page && <div className="sidebar__compose">
+        <div className="sidebar__compose">
           <Button
             icon={Plus}
             onClick={() => user ? navigate('/new') : onOpenAuth('login')}
           >
             Create post
           </Button>
-        </div>}
+        </div>
       </aside>
 
       <main className="main-content">{children}</main>
 
-      {!page && <aside className="context-panel">
+      <aside className="context-panel">
         <section>
           <h2>Community</h2>
           <div className="stats-grid">
@@ -187,7 +195,7 @@ export default function Layout({
           <Link to="/lang">Language</Link>
           <Link to="/community">Channels</Link>
         </footer>
-      </aside>}
+      </aside>
     </div>
   )
 }

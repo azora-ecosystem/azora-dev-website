@@ -5,7 +5,7 @@ import OutputPanel from './components/OutputPanel.jsx'
 import useAzoraEngine from './hooks/useAzoraEngine.js'
 import useAzoraLanguageServer from './hooks/useAzoraLanguageServer.js'
 import useEngineWasm from './hooks/useEngineWasm.js'
-import { hello } from '../../src/hello.js'
+import { samples } from '../../src/samples.js'
 import { initialFiles, restoreFiles, saveFiles } from './data/project.js'
 import { SAMPLE_CODE } from './data/sampleCode.js'
 import { getDefaultVersion, isValidVersion } from './engine/versions.js'
@@ -35,7 +35,7 @@ const example = new URLSearchParams(location.search).get('example')
 
 function loadTarget() {
   if (example === 'cube') return 'engine-wasm'
-  if (example === 'hello' || example === 'project') return 'interpreted'
+  if (Object.hasOwn(samples, example) || example === 'project') return 'interpreted'
   const saved = loadSaved(LS_TARGET_KEY, 'interpreted')
   return ACTIVE_TARGETS.has(saved) ? saved : 'interpreted'
 }
@@ -49,7 +49,7 @@ export default function App() {
   const [project, setProject] = useState(() => example === 'project' ? restoreFiles() : null)
   const [file, setFile] = useState('main.az')
   const [snippet, setSnippet] = useState(() => (
-    example === 'hello' ? hello
+    Object.hasOwn(samples, example) ? samples[example].source
       : loadTarget() === 'engine-wasm' ? DEFAULT_ENGINE_EXAMPLE.code : SAMPLE_CODE
   ))
   const code = project ? project[file] : snippet

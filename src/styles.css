@@ -1723,4 +1723,3 @@ select:focus {
 }
 
 .sidebar__section { margin-top: 15px; padding-top: 14px; }
-.app-shell--site { grid-template-columns: var(--sidebar) minmax(0, 1fr); }

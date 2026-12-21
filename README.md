@@ -6,7 +6,7 @@ Vite build. The forum database and API are shared with the original community.
 
 | Section | Route |
 | --- | --- |
-| Overview, products | `/`, `/lang`, `/engine`, `/studio` |
+| Overview, products | `/`, `/lang`, `/engine`, `/studio`, `/roadmap` |
 | Readers | `/lang-book`, `/engine-book`, `/docs` |
 | Playground | `/playground` |
 | Community | `/forum`, `/tags`, `/community`, `/donate` |
