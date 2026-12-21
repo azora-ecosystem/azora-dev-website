@@ -1,9 +1,32 @@
 # Azora Dev
 
-Azora Dev is the database-backed community application for Azora developers. It
-combines focused Q&A, engineering discussions, long-form blog posts, profiles,
-tags, voting, accepted solutions, bookmarks, notifications, and moderation.
-The canonical production address is `https://azora.dev`.
+Azora Dev hosts the language, Engine, Studio, learning tools and developer
+forum at `https://azora.dev`. The app and all four learning tools ship in one
+Vite build. The forum database and API are shared with the original community.
+
+| Section | Route |
+| --- | --- |
+| Overview, products | `/`, `/lang`, `/engine`, `/studio` |
+| Readers | `/lang-book`, `/engine-book`, `/docs` |
+| Playground | `/playground` |
+| Community | `/forum`, `/tags`, `/community`, `/donate` |
+
+Book chapter fragments and the language edition query still work. Old forum
+filter links at the root open the corresponding feed. Post and profile URLs
+are unchanged. Use regular links for reader and playground entry points so
+the browser loads the correct HTML and document policy.
+
+To preview the legacy Nginx virtual hosts run
+`python3 deploy/legacy-redirects.py /tmp/azora-redirects`. These files assume
+the existing Certbot certificate paths. Back up the three matching files in
+`/etc/nginx/sites-available`, validate with `nginx -t` and reload after the
+canonical site is healthy. Retain the DNS and certificates for redirects.
+
+The deployment stages the public Studio macOS release into
+`public/downloads` when available. Run
+`node scripts/stage-macos-release.mjs macos-v0.1-dev` before building to
+include that release locally. The source of the readers is in their route
+directories. Compiler and language server bundles live in `public/playground`.
 
 ## Architecture
 

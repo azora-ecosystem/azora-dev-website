@@ -49,7 +49,7 @@ export default function PostCard({ post }) {
         <p>{post.excerpt}</p>
         <div className="tag-row">
           {post.tags.map((tag) => (
-            <Link key={tag.slug} to={`/?tag=${encodeURIComponent(tag.slug)}`} className="tag">
+            <Link key={tag.slug} to={`/forum?tag=${encodeURIComponent(tag.slug)}`} className="tag">
               {tag.name}
             </Link>
           ))}

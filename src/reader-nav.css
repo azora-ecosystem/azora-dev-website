@@ -1,0 +1,27 @@
+.reader-nav { margin-left: auto; padding-left: 12px; }
+.reader-nav details { display: none; position: relative; }
+.reader-nav summary { display: flex; padding: 6px; cursor: pointer; }
+.reader-nav summary::-webkit-details-marker { display: none; }
+.reader-nav details svg { width: 18px; height: 18px; }
+.reader-nav details div {
+  position: absolute;
+  right: 0;
+  top: 40px;
+  min-width: 204px;
+  padding: 6px;
+  border-radius: 8px;
+  border: 1px solid var(--az-70);
+  background: var(--az-95);
+  box-shadow: var(--az-shadow);
+}
+.reader-nav details a { display: flex; align-items: center; padding: 10px; gap: 10px; color: var(--az-body); font-size: 14px; }
+.reader-nav details a:hover { background: var(--az-raised); }
+.book-brand > a, .docs-brand > a { flex-shrink: 0; }
+@media (max-width: 1080px) {
+  .reader-nav .az-topbar-links { display: none; }
+  .reader-nav details { display: block; }
+}
+@media (max-width: 500px) {
+  .docs-brand .version-tag, .book-brand.flex .book-brand__name { display: none; }
+  .book-topbar, .docs-topbar { padding-inline: 10px; }
+}

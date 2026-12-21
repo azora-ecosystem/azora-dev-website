@@ -1712,3 +1712,15 @@ select:focus {
     animation-iteration-count: 1 !important;
   }
 }
+
+@media (min-width: 380px) and (max-width: 760px) {
+  .topbar__actions .button--quiet { display: inline-flex; }
+}
+
+.sidebar__section a.active {
+  color: var(--teal-strong);
+  background: var(--teal-soft);
+}
+
+.sidebar__section { margin-top: 15px; padding-top: 14px; }
+.app-shell--site { grid-template-columns: var(--sidebar) minmax(0, 1fr); }

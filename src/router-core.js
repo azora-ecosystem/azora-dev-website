@@ -20,3 +20,11 @@ export function matchPath(pattern, pathname) {
   }
   return params
 }
+
+// Preserve bookmarks from when the forum occupied the root.
+export function legacyForumUrl(pathname, search) {
+  if (pathname !== '/') return null
+  const params = new URLSearchParams(search)
+  return ['kind', 'sort', 'search', 'tag', 'page'].some(key => params.has(key))
+    ? '/forum' + search : null
+}

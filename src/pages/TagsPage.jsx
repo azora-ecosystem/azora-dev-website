@@ -28,7 +28,7 @@ export default function TagsPage({ tags }) {
       {visible.length ? (
         <div className="tag-grid">
           {visible.map((tag) => (
-            <Link key={tag.slug} to={`/?tag=${tag.slug}`} className="tag-card">
+            <Link key={tag.slug} to={`/forum?tag=${tag.slug}`} className="tag-card">
               <div><Hash size={16} /><strong>{tag.name}</strong></div>
               <p>{tag.description || `Community posts about ${tag.name}.`}</p>
               <span>{tag.postCount} {tag.postCount === 1 ? 'post' : 'posts'}</span>

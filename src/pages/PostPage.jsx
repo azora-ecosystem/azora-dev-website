@@ -220,7 +220,7 @@ export default function PostPage({ user, onOpenAuth }) {
 
   return (
     <div className="page post-page">
-      <Link to="/" className="back-link"><ArrowLeft size={16} />Back to community</Link>
+      <Link to="/forum" className="back-link"><ArrowLeft size={16} />Back to forum</Link>
       {error && <Notice tone="error">{error}</Notice>}
       <article className="post-detail">
         <aside>
@@ -256,7 +256,7 @@ export default function PostPage({ user, onOpenAuth }) {
           </div>
           <footer className="post-detail__footer">
             <div className="tag-row">
-              {post.tags.map((tag) => <Link key={tag.slug} to={`/?tag=${tag.slug}`} className="tag">{tag.name}</Link>)}
+              {post.tags.map((tag) => <Link key={tag.slug} to={`/forum?tag=${tag.slug}`} className="tag">{tag.name}</Link>)}
             </div>
             <button onClick={() => requireAccount() && setReportOpen(true)}><Flag size={14} />Report</button>
           </footer>

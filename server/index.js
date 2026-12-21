@@ -43,7 +43,7 @@ app.use(helmet({
 app.use(compression())
 app.use(express.json({ limit: '256kb' }))
 app.use(cookieParser())
-app.use(sessionMiddleware)
+app.use('/api', sessionMiddleware)
 app.use('/api', protectMutation)
 app.use('/api', rateLimit({
   windowMs: 60 * 1000,
@@ -63,15 +63,43 @@ app.use('/api', (_request, response) => {
   response.status(404).json({ error: 'API endpoint not found.' })
 })
 
+// The compiler needs WebAssembly and its generated JS host. Scope these
+// permissions to the playground document and the language service worker.
+const playgroundPolicy = helmet.contentSecurityPolicy({
+  directives: {
+    defaultSrc: ["'self'"],
+    scriptSrc: ["'self'", "'unsafe-eval'"],
+    connectSrc: ["'self'", 'https://godbolt.org'],
+    frameAncestors: ["'none'"],
+    objectSrc: ["'none'"],
+  },
+})
+app.get(['/playground', '/playground/index.html'], playgroundPolicy, (_request, response) => {
+  response.set('Cross-Origin-Embedder-Policy', 'require-corp')
+  response.sendFile(path.join(distPath, 'playground/index.html'))
+})
+app.get(/^\/assets\/azlsWorker-[\w-]+\.js$/, helmet.contentSecurityPolicy({
+  directives: { scriptSrc: ["'self'", "'wasm-unsafe-eval'"] },
+}), helmet.crossOriginEmbedderPolicy())
+for (const name of ['lang-book', 'engine-book', 'docs']) {
+  app.get('/' + name, (_request, response) => response.sendFile(path.join(distPath, name, 'index.html')))
+}
+
 app.use(express.static(distPath, {
+  redirect: false,
   etag: true,
   maxAge: isProduction ? '1h' : 0,
   setHeaders(response, filePath) {
-    if (filePath.includes(`${path.sep}assets${path.sep}`)) {
+    if (filePath.endsWith('.html')) {
+      response.setHeader('Cache-Control', 'no-cache')
+    } else if (filePath.includes(`${path.sep}assets${path.sep}`)) {
       response.setHeader('Cache-Control', 'public, max-age=31536000, immutable')
     }
   },
 }))
+
+app.use(['/assets', '/downloads', '/playground', '/docs', '/lang-book', '/engine-book'],
+  (_request, response) => response.sendStatus(404))
 
 app.get('*splat', (_request, response) => {
   response.sendFile(path.join(distPath, 'index.html'))

@@ -37,6 +37,11 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      - name: Stage published Studio downloads
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node scripts/stage-macos-release.mjs macos-v0.1-dev
+
       - name: Test and build
         run: npm run check
 

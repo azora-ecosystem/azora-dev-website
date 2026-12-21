@@ -7,6 +7,10 @@ FROM dependencies AS build
 COPY index.html vite.config.js ./
 COPY public ./public
 COPY src ./src
+COPY lang-book ./lang-book
+COPY engine-book ./engine-book
+COPY docs ./docs
+COPY playground ./playground
 RUN npm run build
 
 FROM node:22-alpine AS runtime

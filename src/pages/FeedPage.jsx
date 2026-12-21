@@ -79,7 +79,7 @@ export default function FeedPage({ user, onOpenAuth }) {
       ? `Posts tagged ${tag}`
       : kind
         ? kindTabs.find((item) => item.value === kind)?.label ?? 'Community'
-        : 'Community'
+        : 'Forum'
 
   return (
     <div className="page feed-page">

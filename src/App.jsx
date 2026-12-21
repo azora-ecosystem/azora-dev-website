@@ -2,8 +2,12 @@ import { lazy, Suspense, useCallback, useEffect, useState } from 'react'
 import { api } from './api.js'
 import Layout from './components/Layout.jsx'
 import { LoadingState } from './components/Ui.jsx'
-import { Navigate, Route, Routes } from './router.jsx'
+import { Navigate, Route, Routes, useLocation } from './router.jsx'
 
+import { sitePages } from './navigation.js'
+import { legacyForumUrl } from './router-core.js'
+
+const SitePage = lazy(() => import('./pages/SitePage.jsx'))
 const AuthModal = lazy(() => import('./pages/AuthModal.jsx'))
 const BookmarksPage = lazy(() => import('./pages/BookmarksPage.jsx'))
 const ComposePage = lazy(() => import('./pages/ComposePage.jsx'))
@@ -21,6 +25,9 @@ function ProtectedRoute({ user, ready, children }) {
 }
 
 export default function App() {
+  const location = useLocation()
+  const inForum = !sitePages.some(item => item.to === (location.pathname.replace(/\/$/, '') || '/'))
+  const legacy = legacyForumUrl(location.pathname, location.search)
   const [user, setUser] = useState(null)
   const [ready, setReady] = useState(false)
   const [authMode, setAuthMode] = useState('')
@@ -38,17 +45,22 @@ export default function App() {
   }, [user])
 
   useEffect(() => {
-    Promise.all([
-      api('/auth/session').catch(() => ({ user: null })),
-      api('/tags').catch(() => ({ tags: [] })),
-      api('/stats').catch(() => ({})),
-    ]).then(([session, tagData, statData]) => {
+    api('/auth/session').catch(() => ({ user: null })).then(session => {
       setUser(session.user)
-      setTags(tagData.tags)
-      setStats(statData)
       setReady(true)
     })
   }, [])
+
+  useEffect(() => {
+    if (!inForum) return
+    Promise.all([
+      api('/tags').catch(() => ({ tags: [] })),
+      api('/stats').catch(() => ({})),
+    ]).then(([tagData, statData]) => {
+      setTags(tagData.tags)
+      setStats(statData)
+    })
+  }, [inForum])
 
   useEffect(() => {
     refreshNotifications().catch(() => {})
@@ -77,7 +89,10 @@ export default function App() {
       >
         <Suspense fallback={<div className="page"><LoadingState /></div>}>
           <Routes>
-            <Route path="/" element={<FeedPage user={user} onOpenAuth={setAuthMode} />} />
+            {sitePages.map(({ to }) => (
+              <Route key={to} path={to} element={legacy ? <Navigate to={legacy} replace /> : <SitePage key={to} path={to} />} />
+            ))}
+            <Route path="/forum" element={<FeedPage user={user} onOpenAuth={setAuthMode} />} />
             <Route path="/p/:slug" element={<PostPage user={user} onOpenAuth={setAuthMode} />} />
             <Route path="/tags" element={<TagsPage tags={tags} />} />
             <Route path="/u/:username" element={<ProfilePage />} />

@@ -64,7 +64,7 @@ export default function ComposePage({ user, onOpenAuth }) {
 
   return (
     <div className="page compose-page">
-      <Link to="/" className="back-link"><ArrowLeft size={16} />Back to community</Link>
+      <Link to="/forum" className="back-link"><ArrowLeft size={16} />Back to forum</Link>
       <header className="page-header page-header--compact">
         <div>
           <span className="page-kicker">Publish</span>

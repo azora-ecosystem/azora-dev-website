@@ -1,18 +1,12 @@
 import {
   Bell,
   Bookmark,
-  BookOpenText,
   ChevronDown,
-  CircleHelp,
-  FileText,
-  Home,
   LogOut,
   Menu,
-  MessageSquareText,
   Plus,
   Search,
   Settings,
-  Tags,
   Users,
   X,
 } from 'lucide-react'
@@ -21,24 +15,14 @@ import { formatNumber } from '../api.js'
 import { Link, useLocation, useNavigate } from '../router.jsx'
 import { Avatar, Button, IconButton } from './Ui.jsx'
 
-const primaryNavigation = [
-  { to: '/', label: 'Community', icon: Home },
-  { to: '/?kind=question', label: 'Questions', icon: CircleHelp },
-  { to: '/?kind=discussion', label: 'Discussions', icon: MessageSquareText },
-  { to: '/?kind=article', label: 'Blog', icon: FileText },
-  { to: '/tags', label: 'Tags', icon: Tags },
-]
+import { community, ecosystem, resources, sitePages } from '../navigation.js'
 
 function SidebarLink({ item, close, location }) {
   const Icon = item.icon
-  const [targetPath, targetQuery = ''] = item.to.split('?')
-  const current = new URLSearchParams(location.search)
-  const expected = new URLSearchParams(targetQuery)
-  const active = location.pathname === targetPath
-    && [...expected.entries()].every(([key, value]) => current.get(key) === value)
-    && (expected.size > 0 || !current.has('kind'))
+  const active = location.pathname.replace(/\/$/, '') === item.to.replace(/\/$/, '')
+    || (item.to === '/forum' && /^\/(p\/|new$)/.test(location.pathname))
   return (
-    <Link to={item.to} onClick={close} className={active ? 'active' : ''}>
+    <Link to={item.to} onClick={close} className={active ? 'active' : ''} aria-current={active ? 'page' : undefined}>
       <Icon size={18} />
       <span>{item.label}</span>
     </Link>
@@ -65,16 +49,22 @@ export default function Layout({
     setUserOpen(false)
   }, [location.pathname, location.search])
 
+  const page = sitePages.find(item => item.to === (location.pathname.replace(/\/$/, '') || '/'))
+  useEffect(() => {
+    document.title = page?.to === '/' ? 'Azora Dev · Language, Engine & Studio' : (page?.label || 'Forum') + ' · Azora Dev'
+    setQuery(new URLSearchParams(location.search).get('search') || '')
+  }, [page, location.search])
+
   const submitSearch = (event) => {
     event.preventDefault()
     const clean = query.trim()
-    navigate(clean ? `/?search=${encodeURIComponent(clean)}` : '/')
+    navigate(clean ? `/forum?search=${encodeURIComponent(clean)}` : '/forum')
   }
 
   const unread = notifications.filter((item) => !item.readAt).length
 
   return (
-    <div className="app-shell">
+    <div className={page ? "app-shell app-shell--site" : "app-shell"}>
       <header className="topbar">
         <div className="topbar__inner">
           <IconButton
@@ -94,10 +84,10 @@ export default function Layout({
             <input
               value={query}
               onChange={(event) => setQuery(event.target.value)}
-              placeholder="Search questions, articles, discussions"
+              placeholder="Search the forum"
               aria-label="Search community"
             />
-            <kbd>/</kbd>
+
           </form>
 
           <nav className="topbar__actions" aria-label="Account">
@@ -139,35 +129,36 @@ export default function Layout({
           <span>Navigate</span>
           <IconButton label="Close navigation" icon={X} onClick={() => setMobileOpen(false)} />
         </div>
-        <nav className="sidebar__nav" aria-label="Community">
-          {primaryNavigation.map((item) => (
-            <SidebarLink
-              key={item.label}
-              item={item}
-              close={() => setMobileOpen(false)}
-              location={location}
-            />
+        <nav className="sidebar__nav" aria-label="Ecosystem">
+          {ecosystem.map(item => (
+            <SidebarLink key={item.to} item={item} close={() => setMobileOpen(false)} location={location} />
           ))}
         </nav>
-        <div className="sidebar__section">
-          <span>Azora ecosystem</span>
-          <a href="https://azoralang.org"><BookOpenText size={17} />Language</a>
-          <a href="https://docs.azoralang.org"><FileText size={17} />Documentation</a>
-          <a href="https://code.azoralang.org"><CircleHelp size={17} />Playground</a>
-        </div>
-        <div className="sidebar__compose">
+        <nav className="sidebar__section" aria-label="Learn">
+          <span>Learn</span>
+          {resources.map(({ to, label, icon: Icon }) => (
+            <a key={to} href={to}><Icon size={18} />{label}</a>
+          ))}
+        </nav>
+        <nav className="sidebar__section" aria-label="Community">
+          <span>Community</span>
+          {community.map(item => (
+            <SidebarLink key={item.to} item={item} close={() => setMobileOpen(false)} location={location} />
+          ))}
+        </nav>
+        {!page && <div className="sidebar__compose">
           <Button
             icon={Plus}
             onClick={() => user ? navigate('/new') : onOpenAuth('login')}
           >
             Create post
           </Button>
-        </div>
+        </div>}
       </aside>
 
       <main className="main-content">{children}</main>
 
-      <aside className="context-panel">
+      {!page && <aside className="context-panel">
         <section>
           <h2>Community</h2>
           <div className="stats-grid">
@@ -184,7 +175,7 @@ export default function Layout({
           </div>
           <div className="context-tags">
             {tags.slice(0, 8).map((tag) => (
-              <Link key={tag.slug} to={`/?tag=${tag.slug}`}>
+              <Link key={tag.slug} to={`/forum?tag=${tag.slug}`}>
                 <span>{tag.name}</span>
                 <strong>{tag.postCount}</strong>
               </Link>
@@ -193,10 +184,10 @@ export default function Layout({
         </section>
         <footer>
           <span>Azora Dev</span>
-          <a href="https://azoralang.org">Language</a>
-          <a href="https://azoralabs.org">Labs</a>
+          <Link to="/lang">Language</Link>
+          <Link to="/community">Channels</Link>
         </footer>
-      </aside>
+      </aside>}
     </div>
   )
 }

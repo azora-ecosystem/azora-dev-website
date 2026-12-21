@@ -20,6 +20,7 @@ const router = Router()
 const writeLimiter = rateLimit({
   windowMs: 15 * 60 * 1000,
   limit: 80,
+  skip: request => ['GET', 'HEAD', 'OPTIONS'].includes(request.method),
   standardHeaders: true,
   legacyHeaders: false,
   message: { error: 'You are posting too quickly. Pause for a moment.' },
