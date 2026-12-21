@@ -6,7 +6,7 @@ import {
 import { samples } from '../samples.js'
 import './workbench.css'
 
-function Tool({ label, icon: Icon, ...props }) {
+export function Tool({ label, icon: Icon, ...props }) {
   return <button type="button" className="bench-tool" title={label} aria-label={label} {...props}><Icon /></button>
 }
 

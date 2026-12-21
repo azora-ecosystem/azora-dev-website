@@ -1,17 +1,27 @@
-import { ArrowRight, ArrowUpRight, BookOpen, Box, CodeXml, Github, Layers3, Heart, MessageCircle, MessagesSquare, Play } from 'lucide-react'
+import { lazy, Suspense } from 'react'
+import { ArrowRight, ArrowUpRight, BookOpen, Boxes, Box, Braces, Component, Download, FolderPlus, Move3d, Package, ShieldCheck, AppWindow, CodeXml, Github, Layers3, Heart, MessageCircle, MessagesSquare, Play } from 'lucide-react'
 import { Link } from '../router.jsx'
 import { resources } from '../navigation.js'
 import MacDownload from '../components/MacDownload.jsx'
 import Workbench, { SampleEditor } from '../components/Workbench.jsx'
 import './site.css'
+import './products.css'
+
+const LanguageDemo = lazy(() => import('../components/LanguageDemo.jsx'))
+const EngineDemo = lazy(() => import('../components/EngineDemo.jsx'))
+const StudioDemo = lazy(() => import('../components/StudioDemo.jsx'))
 
 const github = 'https://github.com/azoralabs'
 const products = {
   '/lang': {
     name: 'Azora Language',
     summary: 'A systems language with explicit ownership, typed errors and built-in tests.',
-    description: 'Define data with packs, add methods with impls and describe shared behavior with specs. Try the interpreter or inspect the LLVM IR and WebAssembly your program generates.',
-    action: ['Read the Language Book', '/lang-book'],
+    description: 'A systems language with explicit ownership and typed errors. Edit and run your first program here.',
+    action: ['Language Book', '/lang-book'],
+    secondary: ['Starter project', '/playground?example=project', Play],
+    demo: LanguageDemo,
+    features: [[Package, 'Modules'], [Braces, 'Packs & methods'], [ShieldCheck, 'Ownership']],
+    section: 'Language & tooling',
     links: [
       ['Modules and imports', '/lang-book#v010dev-modules', 'Split a program into modules and bring in the standard library.'],
       ['Packs and methods', '/lang-book#v010dev-packs', 'Group fields and implement methods on a receiver.'],
@@ -27,8 +37,12 @@ const products = {
   '/engine': {
     name: 'Azora Engine',
     summary: 'A real-time engine for building 2D and 3D games with Azora.',
-    description: 'Start with an application loop, compose a scene from entities and connect rendering, input and sound. Try a running scene in the browser with the Engine WASM target.',
-    action: ['Read the Engine Book', '/engine-book'],
+    description: 'Build 2D and 3D games in Azora. Explore the Black Sea scene or run a 3D example in your browser.',
+    action: ['Engine Book', '/engine-book'],
+    secondary: ['Run a 3D example', '/playground?example=cube', Play],
+    demo: EngineDemo,
+    features: [[Download, 'Installation'], [AppWindow, 'First application'], [Boxes, 'Entities & systems']],
+    section: 'Engine systems',
     links: [
       ['Installation', '/engine-book#installation', 'Prepare a local development environment.'],
       ['First application', '/engine-book#first-application', 'Set up a window and run the first frame.'],
@@ -41,8 +55,12 @@ const products = {
   '/studio': {
     name: 'Azora Studio',
     summary: 'A visual editor to assemble scenes, tune properties and preview your game.',
-    description: 'Studio brings the scene hierarchy, asset browser and inspector together. Use the Launcher to manage installations and open projects with their matching Engine.',
-    action: ['Studio setup guide', github + '/azora-studio/tree/main/native#run-it'],
+    description: 'Compose a scene and fine-tune its objects. Select the lighthouse, cottage or sailboat to try the inspector.',
+    action: ['Setup guide', github + '/azora-studio/tree/main/native#run-it'],
+    secondary: ['Mac launcher', '#download', ArrowRight],
+    demo: StudioDemo,
+    features: [[FolderPlus, 'Projects'], [Component, 'Scene hierarchy'], [Move3d, 'Transforms']],
+    section: 'Working in Studio',
     links: [
       ['Create a project', github + '/azora-studio/tree/main/native#verify-the-project-starters', 'Choose a template and open its starting scene.'],
       ['Explore the scene', '/engine-book#entities-storage', 'See how the engine stores entities and components.'],
@@ -163,22 +181,42 @@ function Roadmap() {
 }
 
 function Product({ path, product }) {
-  const [label, href] = product.action
+  const { action: [label, href], secondary: [next, url, Icon], demo: Demo } = product
   return (
     <>
-      <header className="site-intro">
-        {path === '/engine' && <img className="engine-logo" src="/assets/azora-engine-logo.png" alt="Azora Engine" />}
-        <span className="page-kicker">Ecosystem</span>
-        <h1>{product.name}</h1>
-        <p>{product.description}</p>
-        <div className="site-actions">
-          <a className="button button--primary" href={href}><BookOpen />{label}</a>
-          {path !== '/studio' && <a className="button button--quiet" href={path === '/lang' ? '/playground?example=project' : '/playground?example=cube'}><Play />{path === '/lang' ? 'Try the starter project' : 'Try a 3D example'}</a>}
-          <a className="button button--quiet" href={github + '/azora-' + path.slice(1)}><Github />Source</a>
+      <section className="landing-hero">
+        <div className="landing-copy">
+          <h1>Azora <br /><em>{product.name.slice(6)}</em></h1>
+          <p>{product.description}</p>
+          <div className="landing-actions">
+            <a className="button button--primary" href={href}><BookOpen />{label}</a>
+            <a className="button button--quiet" href={url}><Icon />{next}</a>
+          </div>
+          <a className="product-source" href={github + '/azora-' + path.slice(1)}><Github />View source<ArrowUpRight /></a>
         </div>
-      </header>
+        <div className="product-preview">
+          <Suspense fallback={<div className="bench-window demo-loading" role="status">Loading preview…</div>}>
+            <Demo />
+          </Suspense>
+        </div>
+      </section>
+      <section className="landing-products" aria-label="Getting started">
+        {product.features.map(([Feature, title], index) => {
+          const [name, link, detail] = product.links[index]
+          return (
+            <a key={link} href={link} aria-label={name}>
+              <Feature className="landing-icon" strokeWidth={1.6} />
+              <div>
+                <h2>{title}</h2>
+                <p>{detail}</p>
+                <strong>{link.startsWith('https:') ? 'Open guide' : 'Read chapter'}<ArrowRight /></strong>
+              </div>
+            </a>
+          )
+        })}
+      </section>
+      <Directory title={product.section} links={product.links.slice(3)} />
       {path === '/studio' && <MacDownload />}
-      <Directory title={path === '/studio' ? 'Working in Studio' : 'Start building'} links={product.links} />
     </>
   )
 }
@@ -207,7 +245,7 @@ function Community({ donate }) {
 
 export default function SitePage({ path }) {
   return (
-    <div className={path === '/' ? 'site-page landing' : 'site-page'}>
+    <div className={path === '/' ? 'site-page landing' : products[path] ? 'site-page landing product-page' : 'site-page'}>
       {path === '/' ? <Overview /> : path === '/roadmap' ? <Roadmap /> : products[path]
         ? <Product path={path} product={products[path]} />
         : <Community donate={path === '/donate'} />}

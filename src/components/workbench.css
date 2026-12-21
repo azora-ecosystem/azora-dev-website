@@ -5,7 +5,7 @@
   isolation: isolate;
   width: 100%;
 }
-.workbench::before {
+.workbench::before, .product-preview::before {
   content: '';
   position: absolute;
   inset: 6% 14% 4% 12%;

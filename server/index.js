@@ -64,7 +64,7 @@ app.use('/api', (_request, response) => {
 })
 
 // The compiler needs WebAssembly and its generated JS host. Scope these
-// permissions to the playground document and the language service worker.
+// permissions to the playground document and compiler workers.
 const playgroundPolicy = helmet.contentSecurityPolicy({
   directives: {
     defaultSrc: ["'self'"],
@@ -78,7 +78,7 @@ app.get(['/playground', '/playground/index.html'], playgroundPolicy, (_request, 
   response.set('Cross-Origin-Embedder-Policy', 'require-corp')
   response.sendFile(path.join(distPath, 'playground/index.html'))
 })
-app.get(/^\/assets\/azlsWorker-[\w-]+\.js$/, helmet.contentSecurityPolicy({
+app.get([/^\/assets\/azlsWorker-[\w-]+\.js$/, '/playground/wasm/0.1-dev/snippet-worker.js'], helmet.contentSecurityPolicy({
   directives: { scriptSrc: ["'self'", "'wasm-unsafe-eval'"] },
 }), helmet.crossOriginEmbedderPolicy())
 for (const name of ['lang-book', 'engine-book', 'docs']) {

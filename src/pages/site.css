@@ -53,7 +53,7 @@
 .site-intro { display: flow-root; }
 .site-intro h1, .site-page h2 { font-family: var(--display); font-weight: 500; letter-spacing: -.025em; }
 .site-page h2 { font-size: clamp(26px, 2.2vw, 36px); }
-.engine-logo { float: right; width: min(24%, 220px); margin-left: 32px; }
+
 .site-page.landing {
   width: var(--frame);
   padding: 0 0 25px;
@@ -132,5 +132,4 @@
   .landing h1 br { display: inline; }
   .landing-copy p { max-width: 310px; margin-inline: auto; }
   .landing-actions .button { gap: 5px; padding: 8px 11px; }
-  .engine-logo { width: 86px; margin: 0 0 10px 12px; }
 }
