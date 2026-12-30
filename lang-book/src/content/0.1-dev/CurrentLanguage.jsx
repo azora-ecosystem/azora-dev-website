@@ -418,7 +418,7 @@ export function ArraysAndCollections() {
       <Subheading>1.6.1 Arrays</Subheading>
       <p>
         Without a context, a list literal is a growable array. Indexing is zero-based and bounds-checked.
-        <code> .() * n</code> builds <code>n</code> slots holding the element’s zero value.
+        <code> .[n]</code> builds <code>n</code> slots holding the element’s zero value.
       </p>
       <CodeBlock>{`module playground
 
@@ -432,10 +432,42 @@ func main() {
     println(nums[0])
     println(nums)
 
-    var zeros: Array<Int> = .() * 4
+    var zeros: Array<Int> = .[4]
     zeros[1] = 7
     println(zeros)
 }`}</CodeBlock>
+
+      <Subheading>Repeated initialization</Subheading>
+      <p>
+        Compare <code>[4]</code>, a single element with the value 4, with <code>.[4]</code>, four
+        zero-initialized slots. The declared type tells Azora what to build. Put the arguments before
+        a semicolon and the count after it. Commas separate constructor arguments.
+      </p>
+      <CodeBlock>{`module playground
+
+import std.io
+import std.container.list
+
+pack Entry {
+    var name: String
+    var active: Bool
+    var rank: Int
+}
+
+func main() {
+    fin count = 4
+    fin zeros: List<Int> = .[count]
+    fin fives: List<Int> = .[5; count]
+    fin entries: Array<Entry> = .["a", true, 3; 9]
+    println(zeros.size)       // 4
+    println(fives[2])         // 5
+    println(entries[8].name)  // a
+}`}</CodeBlock>
+      <p>
+        A count can be an expression such as <code>.[width * height]</code>. A custom pack can
+        declare <code>ctor .[count]</code> or <code>ctor .[fill: Int; count]</code>. The constructor
+        receives <code>count</code> as an integer and requires it to be at least one.
+      </p>
 
       <Subheading>1.6.2 Lists, sets, and maps</Subheading>
       <CodeBlock>{`module playground

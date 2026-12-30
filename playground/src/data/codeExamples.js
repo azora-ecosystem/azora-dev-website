@@ -11,9 +11,9 @@ export const codeExamples = [
     code: `module playground
 
 func main() {
-    let x: Int* = alloc .() * 1
-    let y: Int* = alloc .() * 1
-    let z: Int* = alloc .() * 1
+    let x: Int* = alloc .[1]
+    let y: Int* = alloc .[1]
+    let z: Int* = alloc .[1]
     purge (x, y, z)
 }`,
   },

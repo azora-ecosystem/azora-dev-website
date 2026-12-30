@@ -62,6 +62,17 @@ export function Architecture() {
         ['Engine', 'Combines App, World, Time and Schedule into a complete application host.'],
         ['Signal<T>', 'Versioned observable value used by reactive resources and UI owners.'],
       ]} />
+      <Subheading>Allocate a grid</Subheading>
+      <p>
+        Give each cell a counter and a layer index. The count inside <code>.[…]</code> can use
+        both grid dimensions. Put a starting value before the semicolon to mark unassigned layers.
+      </p>
+      <CodeBlock title="Grid storage">{`fin columns = 32
+fin rows = 16
+var visits: Array<Int> = .[columns * rows]
+var layer: Array<Int> = .[-1; columns * rows]
+visits[0] += 1
+layer[0] = 2`}</CodeBlock>
       <Subheading>One frame, one direction of data</Subheading>
       <CodeBlock title="Frame pipeline">{`Input snapshot
     -> PreUpdate
