@@ -426,8 +426,7 @@ import std.io
 import std.container.array
 
 func main() {
-    var nums = [1, 2, 3]
-    nums.add(4)
+    var nums = [1, 2, 3, 4]
     println(nums.size)
     println(nums[0])
     println(nums)
